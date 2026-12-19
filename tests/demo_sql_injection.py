@@ -8,6 +8,11 @@ Rodar com:  python3 tests/demo_sql_injection.py
 
 import sqlite3
 import sys
+
+# O terminal do Windows pode usar cp1252, que não tem o caractere "✔" do
+# resultado final. Força UTF-8 na saída para o script rodar em qualquer terminal.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
 import os
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "sql-injection"))
